@@ -1,0 +1,140 @@
+```sql
+CREATE DATABASE municipalidad_ia;
+
+USE municipalidad_ia;
+
+-- =========================================
+-- TABLA ROLES
+-- =========================================
+
+CREATE TABLE roles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+-- =========================================
+-- TABLA USUARIOS
+-- =========================================
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombres VARCHAR(100) NOT NULL,
+    apellidos VARCHAR(100) NOT NULL,
+    dni VARCHAR(8) UNIQUE NOT NULL,
+    correo VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    telefono VARCHAR(15),
+    direccion TEXT,
+    rol_id INT,
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (rol_id) REFERENCES roles(id)
+);
+
+-- =========================================
+-- TABLA PRIORIDADES
+-- =========================================
+
+CREATE TABLE prioridades (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+-- =========================================
+-- TABLA ESTADOS
+-- =========================================
+
+CREATE TABLE estados_tramite (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL
+);
+
+-- =========================================
+-- TABLA TRAMITES
+-- =========================================
+
+CREATE TABLE tramites (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    usuario_id INT NOT NULL,
+
+    tipo_tramite VARCHAR(100) NOT NULL,
+
+    descripcion TEXT,
+
+    prioridad_id INT,
+
+    estado_id INT,
+
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    ON UPDATE CURRENT_TIMESTAMP,
+
+    tiempo_estimado INT,
+
+    observaciones TEXT,
+
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id),
+
+    FOREIGN KEY (prioridad_id) REFERENCES prioridades(id),
+
+    FOREIGN KEY (estado_id) REFERENCES estados_tramite(id)
+);
+
+-- =========================================
+-- TABLA DOCUMENTOS
+-- =========================================
+
+CREATE TABLE documentos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    tramite_id INT,
+
+    nombre_archivo VARCHAR(255),
+
+    ruta_archivo TEXT,
+
+    fecha_subida TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (tramite_id) REFERENCES tramites(id)
+);
+
+-- =========================================
+-- TABLA NOTIFICACIONES
+-- =========================================
+
+CREATE TABLE notificaciones (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    usuario_id INT,
+
+    mensaje TEXT,
+
+    leido BOOLEAN DEFAULT FALSE,
+
+    fecha_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+);
+
+-- =========================================
+-- TABLA HISTORIAL
+-- =========================================
+
+CREATE TABLE historial_tramites (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    tramite_id INT,
+
+    estado_anterior VARCHAR(100),
+
+    estado_nuevo VARCHAR(100),
+
+    comentario TEXT,
+
+    fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (tramite_id) REFERENCES tramites(id)
+);
+```

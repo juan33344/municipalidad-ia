@@ -1,0 +1,11 @@
+Flask==3.0.0
+Flask-Cors==4.0.0
+Flask-MySQLdb==1.0.1
+python-dotenv==1.0.0
+PyJWT==2.8.0
+Werkzeug==3.0.0
+pandas==2.2.3
+numpy==1.26.4
+scikit-learn==1.4.2
+joblib==1.4.1
+mysqlclient==2.2.0
